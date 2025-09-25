@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoona SMP</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --dark-bg: #121212;
+    --card-bg: #1e1e1e;
+    --text-light: #e0e0e0;
+    --text-lighter: #ffffff;
+    --accent-color: #ff6b6b;
+    --transition: all 0.3s ease;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    transition: var(--transition);
+    overflow-x: hidden;
+  }
+
+  body.light-mode {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    --dark-bg: #f0f0f0;
+    --card-bg: #ffffff;
+    --text-light: #555;
+    --text-lighter: #222;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center; /* تغيير من space-between إلى center */
+    align-items: center;
+    padding: 12px 20px;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    transition: var(--transition);
+    gap: 30px; /* إضافة مسافة بين العناصر */
+  }
+
+  .light-mode header {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  header img {
+    height: 45px;
+    border-radius: 10px;
+    transition: var(--transition);
+  }
+
+  header img:hover {
+    transform: scale(1.05);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+  }
+
+  nav a {
+    margin: 0 15px; /* تغيير المسافة لتكون متساوية */
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+    padding: 5px 0;
+    font-size: 0.95rem;
+  }
+
+  nav a:before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    transition: var(--transition);
+  }
+
+  nav a:hover {
+    color: var(--text-lighter);
+  }
+
+  nav a:hover:before {
+    width: 100%;
+  }
+
+  button.toggle {
+    background: transparent;
+    border: 2px solid var(--text-light);
+    color: var(--text-light);
+    padding: 6px 12px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  button.toggle:hover {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    border-color: transparent;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+  }
+
+  section {
+    padding: 90px 20px 40px; /* تقليل المسافة العلوية */
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  h1, h2, h3, h4 {
+    margin-bottom: 20px; /* تقليل المسافة السفلية */
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.5rem; /* تقليل حجم الخط */
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin-bottom: 30px; /* تقليل المسافة السفلية */
+  }
+
+  h2 {
+    font-size: 2rem; /* تقليل حجم الخط */
+    color: var(--text-lighter);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    margin-bottom: 20px; /* تقليل المسافة السفلية */
+  }
+
+  h3 {
+    font-size: 1.4rem; /* تقليل حجم الخط */
+    color: var(--text-lighter);
+    margin-bottom: 15px; /* تقليل المسافة السفلية */
+  }
+
+  .card {
+    background: var(--card-bg);
+    margin: 15px 0; /* تقليل المسافة بين البطاقات */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+
+  .light-mode .card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  ul {
+    padding-right: 18px;
+    margin-bottom: 0; /* إزالة المسافة السفلية */
+  }
+
+  li {
+    margin-bottom: 8px; /* تقليل المسافة بين العناصر */
+    position: relative;
+  }
+
+  li:before {
+    content: '•';
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: 8px;
+  }
+
+  .copy-btn {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(106, 17, 203, 0.3);
+  }
+
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .socials button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .socials button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(106, 17, 203, 0.3);
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(20, 20, 20, 0.9);
+    color: var(--text-light);
+    margin-top: 40px; /* تقليل المسافة العلوية */
+  }
+
+  .light-mode footer {
+    background: rgba(240, 240, 240, 0.9);
+  }
+
+  .hero-section {
+    text-align: center;
+    padding: 100px 20px 60px; /* تقليل المسافة */
+    margin-bottom: 30px; /* تقليل المسافة السفلية */
+  }
+
+  .server-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0;
+  }
+
+  .server-detail {
+    flex: 1;
+    min-width: 180px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--secondary-color);
+  }
+
+  .light-mode .server-detail {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #4CAF50;
+    border-radius: 50%;
+    margin-left: 8px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .scroll-top.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .scroll-top:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+  }
+
+  @media (max-width: 768px) {
+    header {
+      padding: 10px 15px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    nav {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    nav a {
+      margin: 0 8px;
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+    }
+
+    section {
+      padding: 80px 15px 30px;
+    }
+
+    .hero-section {
+      padding: 90px 15px 50px;
+    }
+
+    .socials button {
+      min-width: 120px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+    
+    .server-detail {
+      min-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="imges/Yonna_Logo.jfif" alt="Yoona Logo">
+  <nav>
+    <a href="#rules">القوانين</a>
+    <a href="#minecraft">Minecraft</a>
+    <a href="#store">المتجر</a>
+    <a href="#socials">روابط</a>
+  </nav>
+  <button class="toggle" onclick="toggleDarkMode()">
+    <i class="fas fa-moon"></i> / <i class="fas fa-sun"></i>
+  </button>
+</header>
+
+<section class="hero-section">
+  <h1>مرحباً بك في Yoona SMP</h1>
+  <p>استمتع بتجربة فريدة في عالم Minecraft مع مجتمعنا المميز</p>
+</section>
+
+<section id="rules">
+  <h2>القوانين</h2>
+  <div class="card">
+    <h3>قوانين المتجر</h3>
+    <ul>
+      <li>صور فيديو سكرين كامل للتكت أثناء الشراء</li>
+      <li>لا يوجد ترجيع بعد التسليم</li>
+      <li>التحويل فقط للحسابات الرسمية: @bikyoon_ و @ssejawad</li>
+      <li>التحويل عبر Paypal متوقف مؤقتًا</li>
+      <li>أي تحويل خارج الحسابات الرسمية غير مسؤولين عنه</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>قوانين عامة</h3>
+    <ul>
+      <li>الاحترام متبادل، ممنوع الإهانات أو المواضيع الحساسة</li>
+      <li>ممنوع السبام أو تكرار الرسائل</li>
+      <li>ممنوع النشر والإعلانات أو المحتوى غير اللائق</li>
+      <li>المكالمات الصوتية مراقبة ويمنع الإزعاج</li>
+      <li>التعامل مع الإدارة يكون عبر التذاكر فقط</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>قوانين اللعب في Minecraft</h3>
+    <ul>
+      <li>ممنوع التخريب أو السرقة</li>
+      <li>ممنوع الترويج لسيرفرات أخرى</li>
+      <li>ممنوع السب أو الإساءة</li>
+      <li>ممنوع القتل العشوائي إلا بموافقة الطرفين</li>
+      <li>ممنوع استخدام الهاكات</li>
+      <li>ممنوع التيم في الفعاليات الرسمية إلا عبر شراء كلان</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>قوانين خاصة للإدارة</h3>
+    <ul>
+      <li>ممنوع التبند لأسباب غير جدية</li>
+      <li>لا تنقل أشخاص بدون موافقتهم</li>
+      <li>استخدم الصلاحيات للمساعدة فقط</li>
+    </ul>
+  </div>
+</section>
+
+<section id="minecraft">
+  <h2>Minecraft SMP Server</h2>
+  <div class="card">
+    <div class="server-info">
+      <div class="server-detail">
+        <p><b>Java IP:</b> yoonsmp.servertux.eu <span class="status-indicator"></span></p>
+        <button class="copy-btn" onclick="copyText('yoonsmp.servertux.eu')"><i class="fas fa-copy"></i> نسخ</button>
+      </div>
+      <div class="server-detail">
+        <p><b>Bedrock IP:</b> 185.245.99.98 <span class="status-indicator"></span></p>
+        <button class="copy-btn" onclick="copyText('185.245.99.98')"><i class="fas fa-copy"></i> نسخ</button>
+      </div>
+      <div class="server-detail">
+        <p><b>Port:</b> 25569</p>
+        <button class="copy-btn" onclick="copyText('25569')"><i class="fas fa-copy"></i> نسخ</button>
+      </div>
+    </div>
+    
+    <h3>شرح إضافة السيرفر</h3>
+    <div class="server-info">
+      <div class="server-detail">
+        <h4>Java:</h4>
+        <ol>
+          <li>افتح Minecraft Java Edition</li>
+          <li>اضغط على "Multiplayer" ثم "Add Server"</li>
+          <li>ضع العنوان: <b>yoonsmp.servertux.eu</b></li>
+          <li>احفظ وانضم للسيرفر</li>
+        </ol>
+      </div>
+      <div class="server-detail">
+        <h4>Bedrock:</h4>
+        <ol>
+          <li>افتح Minecraft Bedrock</li>
+          <li>اذهب إلى "Play" ثم "Servers"</li>
+          <li>اضغط "Add Server"</li>
+          <li>ضع العنوان: <b>185.245.99.98</b> والمنفذ: <b>25569</b></li>
+          <li>احفظ وانضم</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="store">
+  <h2>المتجر</h2>
+  <div class="card">
+    <p>متجر لبيع أغراض Minecraft وألعاب أخرى باستخدام Credit و Paypal. الالتزام بالقوانين إلزامي.</p>
+    <p>للتسوق والاستفسار، يرجى التواصل عبر الروابط الموجودة في قسم "روابطنا".</p>
+  </div>
+</section>
+
+<section id="socials">
+  <h2>روابطنا</h2>
+  <div class="socials">
+    <button onclick="window.open('https://instagram.com/bikyoon')"><i class="fab fa-instagram"></i> Instagram</button>
+    <button onclick="window.open('https://tiktok.com/@yoona_7.7')"><i class="fab fa-tiktok"></i> TikTok</button>
+    <button onclick="window.open('https://discord.gg/bgZM7WtjNy')"><i class="fab fa-discord"></i> Discord</button>
+    <button onclick="window.open('https://kick.com/bikyoon')"><i class="fas fa-play-circle"></i> Kick</button>
+    <button onclick="window.open('https://twitch.tv/bikyoon')"><i class="fab fa-twitch"></i> Twitch</button>
+    <button onclick="window.open('https://www.youtube.com/@bikyoon')"><i class="fab fa-youtube"></i> YouTube</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Yoona SMP - جميع الحقوق محفوظة</p>
+</footer>
+
+<div class="scroll-top" onclick="scrollToTop()">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+  function toggleDarkMode() {
+    document.body.classList.toggle('light-mode');
+    
+    const toggleBtn = document.querySelector('.toggle');
+    if (document.body.classList.contains('light-mode')) {
+      toggleBtn.innerHTML = '<i class="fas fa-moon"></i> / <i class="fas fa-sun"></i>';
+    } else {
+      toggleBtn.innerHTML = '<i class="fas fa-moon"></i> / <i class="fas fa-sun"></i>';
+    }
+  }
+
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      showNotification('تم نسخ النص: ' + text);
+    });
+  }
+
+  function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 10000;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 0.9rem;
+    `;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      notification.style.opacity = '0';
+      setTimeout(() => {
+        document.body.removeChild(notification);
+      }, 300);
+    }, 2500);
+  }
+
+  // زر العودة للأعلى
+  window.onscroll = function() {
+    const scrollTop = document.querySelector('.scroll-top');
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+      scrollTop.classList.add('show');
+    } else {
+      scrollTop.classList.remove('show');
+    }
+  };
+
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+  // تأثيرات عند التمرير
+  document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.card');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    cards.forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(15px)';
+      card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      observer.observe(card);
+    });
+  });
+</script>
+</body>
+</html>
